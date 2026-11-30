@@ -16,8 +16,8 @@ one field before applying those settings to the batch.
   from inference failures. Interactive single-image analysis keeps its
   existing menu, review and settings.
 
-See [installation and usage](preview-8-setup.md) and the release page for the
+See [installation and usage](https://github.com/justinvassantachart/GutAnalysisToolbox/blob/apple-silicon-preview-8/docs/preview-8-setup.md) and the release page for the
 exact package hash and validation results. The
-[Preview 7 design and compatibility evidence](preview-7-release-notes.md)
+[Preview 7 design and compatibility evidence](https://github.com/justinvassantachart/GutAnalysisToolbox/blob/apple-silicon-preview-7/docs/preview-7-release-notes.md)
 describes the inherited inference and alignment limits. Full-resolution,
 unrescaled 2048×2048 inference remains outside that validated scope.
