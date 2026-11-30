@@ -68,6 +68,7 @@ public final class LegacyMacroStarDist implements Command {
                 CommandModule legacy = commands.run("de.csbdresden.stardist.StarDist2D", false,
                         legacyArguments()).get();
                 copyOutputs(legacy);
+                FolderMacroWorker.inferenceCompleted();
                 return;
             }
             validateNativeParameters();
@@ -76,11 +77,17 @@ public final class LegacyMacroStarDist implements Command {
                     IJ.getDirectory("imagej"), modelFile, (int) input.dimension(0),
                     (int) input.dimension(1), pixels, nTiles);
             runNativeNms(prediction.width, prediction.height, prediction.planes);
+            FolderMacroWorker.inferenceCompleted();
         } catch (InterruptedException error) {
             Thread.currentThread().interrupt();
+            FolderMacroWorker.inferenceFailed(error);
             throw new IllegalStateException("Legacy macro StarDist was interrupted.", error);
         } catch (IOException | ExecutionException error) {
+            FolderMacroWorker.inferenceFailed(error);
             throw new IllegalStateException("Legacy macro StarDist failed: " + error.getMessage(), error);
+        } catch (RuntimeException error) {
+            FolderMacroWorker.inferenceFailed(error);
+            throw error;
         }
     }
 

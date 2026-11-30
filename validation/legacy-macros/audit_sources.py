@@ -75,7 +75,27 @@ def expected_overlay(name, data, names):
         old = Path(source).name
         new = Path(destination(source)).name
         result = result.replace(old.encode(), new.encode())
-    return result.replace(b'" Analyse Neurons"', b'" Analyse Neurons [MacroFork]"')
+    result = result.replace(b'" Analyse Neurons"', b'" Analyse Neurons [MacroFork]"')
+    if name == '_Analyse Neurons.ijm':
+        result, message_sites = re.subn(rb'visibility="MESSAGE"', b'visibility="MESSAGE", required=false', result)
+        result, first_stop = re.subn(
+            rb'(if\(roiManager\("count"\)==0\)) (exit\("No cells detected[^\r\n]+?;)',
+            rb'\1 { if(call("Features.Macros.FolderMacroWorker.stopWithoutDetections")=="true") exit(); \2 }',
+            result,
+        )
+        result, later_stop = re.subn(
+            rb'(cell_count=roiManager\("count"\);)\n\n(?=if\(batch_mode==false\))',
+            rb'\1\nif(cell_count==0) { if(call("Features.Macros.FolderMacroWorker.stopWithoutDetections")=="true") exit(); }\n\n',
+            result,
+        )
+        if (message_sites, first_stop, later_stop) != (5, 1, 1):
+            raise ValueError('Unexpected folder batch compatibility sites: ' + name)
+    if name == 'Tools/commands/gat_init_deepimagej_check.ijm':
+        if result.count(b'runMacro(first_time_msg);') != 1:
+            raise ValueError('Unexpected first-run message site: ' + name)
+        result = result.replace(b'runMacro(first_time_msg);',
+            b'if(call("Features.Macros.FolderMacroWorker.active")=="false") runMacro(first_time_msg);')
+    return result
 
 
 def audit(root, manifest, overlay=None, settings=None):

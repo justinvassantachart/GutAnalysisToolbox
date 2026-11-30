@@ -66,6 +66,16 @@ class OverlayContractTest(unittest.TestCase):
         self.assertIn(b'run(" Analyse Neurons [MacroFork]",args);', data)
         self.assertNotIn(b'run(" Analyse Neurons",args);', data)
 
+    def test_folder_only_empty_callbacks_are_inside_zero_count_blocks(self):
+        output, _ = overlay.generated_files()
+        data = output['scripts/GAT MacroFork/_Analyse Neurons [MacroFork].ijm']
+        self.assertEqual(5, data.count(b'visibility="MESSAGE", required=false'))
+        # IJ1 evaluates both operands of &&. Calling the worker from that
+        # expression would mark successful positive runs as empty.
+        self.assertIn(b'if(cell_count==0) { if(call(', data)
+        self.assertIn(b'if(roiManager("count")==0) { if(call(', data)
+        self.assertNotIn(b'cell_count==0 && call(', data)
+
     def test_settings_are_not_rewritten_or_reset(self):
         with tempfile.TemporaryDirectory() as folder:
             settings = Path(folder) / 'settings.ijm'

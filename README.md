@@ -1,11 +1,13 @@
 # Gut Analysis Toolbox
 
-## Apple Silicon preview 7: legacy MacroFork
+## Apple Silicon Preview 8 · MacroFork folder batch
 
-[Preview 7 download](https://github.com/justinvassantachart/GutAnalysisToolbox/releases/tag/apple-silicon-preview-7)
-for native arm64 Fiji on macOS 14+. An unlisted release is not published yet.
-Start with the [installation and settings guide](docs/preview-7-setup.md) and
-[compatibility evidence and limits](docs/preview-7-release-notes.md).
+[Preview 8 download](https://github.com/justinvassantachart/GutAnalysisToolbox/releases/tag/apple-silicon-preview-8)
+for native arm64 Fiji on macOS 14+.
+Start with the [installation and batch guide](docs/preview-8-setup.md) and
+[release notes](docs/preview-8-release-notes.md). Open **Plugins → GAT MacroFork
+→ Analyse Neurons → Batch from Folder [MacroFork]** to preview a neuron
+channel and process calibrated TIFF or Zeiss LSM files.
 
 Researchers using the original macros should select **GAT MacroFork** commands
 ending in **[MacroFork]**. The original macro menus remain available. GATV2 is a

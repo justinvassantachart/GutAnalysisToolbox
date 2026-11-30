@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate a side-by-side MacroFork script overlay; never change original macros.
 
-Only command targets, fail-stop guards and installation/menu routing may differ. Each input/output
+Only compatibility guards and installation/menu routing may differ. Each input/output
 hash and each literal substitution is recorded. Models, preprocessing, CLIJ,
 settings values, segmentation thresholds and processing order are not retuned.
 """
@@ -40,6 +40,13 @@ STAR_SITES = {
     'Tools/_Test_neuron_rescaling_advanced.ijm': 1,
 }
 ALIGN_SITES = {'Calcium imaging/_Align_stack.ijm': 2, 'Calcium imaging/_Align_stack_batch.ijm': 1}
+FOLDER_WORKER = b'Features.Macros.FolderMacroWorker'
+MESSAGE_FIELD = b'visibility="MESSAGE"'
+OPTIONAL_MESSAGE = MESSAGE_FIELD + b', required=false'
+EMPTY_INITIAL = b'if(roiManager("count")==0) exit("No cells detected. Reduce probability or check image.\\nAnalysis stopped");'
+EMPTY_AFTER_FILTER = b'cell_count=roiManager("count");\n\nif(batch_mode==false)'
+STOP_EMPTY = b'call("' + FOLDER_WORKER + b'.stopWithoutDetections")=="true"'
+FIRST_RUN_MESSAGE = b'runMacro(first_time_msg);'
 
 
 def digest(data):
@@ -124,6 +131,19 @@ def transform(path, original, paths):
         data = replace_count(data, source.name.encode(), destination_path(source).name.encode(), changes, 'script-path')
     # Batch mode invokes the registered top-level command rather than a path.
     data = replace_count(data, b'" Analyse Neurons"', b'" Analyse Neurons [MacroFork]"', changes, 'batch-menu')
+    if name == '_Analyse Neurons.ijm':
+        if data.count(MESSAGE_FIELD) != 5 or data.count(EMPTY_INITIAL) != 1 or data.count(EMPTY_AFTER_FILTER) != 1:
+            raise ValueError('Folder batch compatibility sites changed: ' + name)
+        data = replace_count(data, MESSAGE_FIELD, OPTIONAL_MESSAGE, changes, 'batch-message-input')
+        initial = EMPTY_INITIAL.replace(b') exit', b') { if(' + STOP_EMPTY + b') exit(); exit', 1) + b' }'
+        data = replace_count(data, EMPTY_INITIAL, initial, changes, 'folder-empty-inference')
+        filtered = EMPTY_AFTER_FILTER.replace(b'\n\n', b'\nif(cell_count==0) { if(' + STOP_EMPTY + b') exit(); }\n\n')
+        data = replace_count(data, EMPTY_AFTER_FILTER, filtered, changes, 'folder-empty-filter')
+    if name == 'Tools/commands/gat_init_deepimagej_check.ijm':
+        if data.count(FIRST_RUN_MESSAGE) != 1:
+            raise ValueError('Folder batch first-run message site changed: ' + name)
+        guard = b'if(call("' + FOLDER_WORKER + b'.active")=="false") '
+        data = replace_count(data, FIRST_RUN_MESSAGE, guard + FIRST_RUN_MESSAGE, changes, 'folder-first-run-message')
     return data, changes
 
 
