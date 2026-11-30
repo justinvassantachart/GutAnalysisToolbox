@@ -23,7 +23,7 @@ class BundleChecks(unittest.TestCase):
     def test_preview8_identity_and_start_here_are_packaged(self):
         root = Path(__file__).resolve().parents[2]
         source = (root / 'scripts/package-apple-silicon-preview.py').read_text()
-        self.assertIn("'docs/preview-8-setup.md', 'START_HERE_PREVIEW_7.md'", source)
+        self.assertIn("'docs/preview-8-setup.md', 'START_HERE_PREVIEW_8.md'", source)
         self.assertIn("'docs/preview-8-release-notes.md', 'PREVIEW_8_RELEASE_NOTES.md'", source)
         self.assertNotIn("'PREVIEW_6_SETUP.md'", source)
         self.assertIn("'docs/preview-8-setup.md', 'APPLE_SILICON.md'", source)
