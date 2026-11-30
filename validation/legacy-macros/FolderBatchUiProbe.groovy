@@ -80,7 +80,7 @@ class FolderBatchUiDriver {
         assert Math.abs(label.calibration.pixelWidth - 1.5144539484843345) < 0.00001
         def ids = new HashSet<Integer>()
         for (int i = 0; i < label.width * label.height; i++) {
-            int id = label.processor.get(i)
+            int id = label.getProcessor().get(i)
             if (id > 0) ids.add(id)
         }
         label.flush()
@@ -152,7 +152,7 @@ class FolderBatchUiDriver {
             }.text
         }
         int previewCount = (previewText =~ /([0-9]+) detections/)[0][1] as int
-        assert previewCount > 0 && previewText.contains('01 synthetic Zeiss.lsm · C2')
+        assert previewCount == 59 && previewText.contains('01 synthetic Zeiss.lsm · C2')
         screenshot(dialog, report.resolve('detections.png'))
         // Simulate a real file disappearing after scan, with other inputs still available.
         Path removed = fixtures.resolve('04 removed during run.tif')
