@@ -8,6 +8,7 @@ import java.awt.Container
 import java.awt.Dialog
 import java.awt.Window
 import java.awt.GraphicsEnvironment
+import java.awt.Menu
 import java.awt.image.BufferedImage
 import java.nio.file.Files
 import java.nio.file.Path
@@ -99,7 +100,19 @@ class FolderBatchUiDriver {
         assert Menus.getCommands().containsKey(' Analyse Neurons [MacroFork]')
         assert Menus.getCommands().get('Batch from Folder [MacroFork]').contains('FolderBatchPlugin')
         assert Menus.getCommands().containsKey('GATV2')
-        IJ.run('Batch from Folder [MacroFork]')
+        def launcher = edt {
+            def bar = Menus.getMenuBar()
+            def macroFork = (0..<bar.menuCount).collect { bar.getMenu(it) }.find { it.label == 'GAT MacroFork' }
+            assert macroFork != null
+            def items = (0..<macroFork.itemCount).collect { macroFork.getItem(it) }
+            def singleImage = items.find { it.label.trim() == 'Analyse Neurons [MacroFork]' }
+            assert singleImage != null && !(singleImage instanceof Menu)
+            def batch = items.find { it.label.trim() == 'Batch from Folder' }
+            assert batch != null && !(batch instanceof Menu)
+            return batch
+        }
+        assert Menus.getCommands().containsKey(launcher.actionCommand)
+        IJ.doCommand(launcher.actionCommand)
         JDialog dialog = waitFor('production folder dialog', 30) {
             Window.windows.find { it instanceof JDialog && it.showing && it.title.contains('Batch from Folder [MacroFork]') }
         }
@@ -194,7 +207,8 @@ class FolderBatchUiDriver {
         }
         edt { single.dispose() }
         return [status:'PASS', architecture:System.getProperty('os.arch'), imagej:IJ.version,
-                registeredMenu:'Batch from Folder [MacroFork]', selectedChannel:2, previewCount:previewCount,
+                registeredMenu:'Batch from Folder [MacroFork]', menuPath:['GAT MacroFork', 'Batch from Folder'],
+                selectedChannel:2, previewCount:previewCount,
                 exportedLabelCounts:verified, singleImageParameterDialog:true,
                 rows:result.collect { [file:it[0], status:it[1], count:it[2]] }]
     }

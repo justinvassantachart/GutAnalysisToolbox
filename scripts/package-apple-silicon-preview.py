@@ -136,6 +136,7 @@ def main():
         'legacy_macro_overlay': True,
         'legacy_macro_manifest_sha256': hashlib.sha256(macro_files['MACROFORK_BUILD_INFO.json']).hexdigest(),
         'legacy_macro_script_assets': len(macro_metadata['files']),
+        'macrofork_menu_launchers': len(macro_metadata['launchers']),
         'legacy_macro_settings': 'Repository defaults; existing original installation is not changed',
         'target': 'macos-arm64', 'minimum_macos': '14', 'minimum_java': '11', 'experimental': True,
         'install_root': 'ImageJ data root containing jars and plugins; current Fiji Latest uses outer Fiji/, not inner Fiji.app/',
@@ -143,7 +144,7 @@ def main():
         'plugin_sha256': hashlib.sha256(plugin.read_bytes()).hexdigest(),
         'inference_bundle_sha256': hashlib.sha256(inference.read_bytes()).hexdigest(),
         'alignment_bundle_sha256': hashlib.sha256(alignment.read_bytes()).hexdigest(),
-        'validation_note': 'Class comparison establishes build consistency only. Test execution and outcomes are recorded separately; see START_HERE_PREVIEW_8.md and PREVIEW_8_RELEASE_NOTES.md. The older Java V2 workflow matrix is historical context.',
+        'validation_note': 'Class comparison establishes build consistency only. Test execution and outcomes are recorded separately; see START_HERE_PREVIEW_9.md and PREVIEW_9_RELEASE_NOTES.md. The older Java V2 workflow matrix is historical context.',
     }
     with zipfile.ZipFile(destination, 'w', compression=zipfile.ZIP_DEFLATED) as output:
         output.write(plugin, 'plugins/' + plugin.name)
@@ -151,10 +152,10 @@ def main():
             output.writestr(name, data)
         copy_bundle(inference, output, 'gat-native-inference')
         copy_bundle(alignment, output, 'gat-native-alignment')
-        output.write(root / 'docs/preview-8-setup.md', 'APPLE_SILICON.md')
+        output.write(root / 'docs/preview-9-setup.md', 'APPLE_SILICON.md')
         output.write(root / 'docs/apple-silicon-workflow-matrix.md', 'apple-silicon-workflow-matrix.md')
-        output.write(root / 'docs/preview-8-setup.md', 'START_HERE_PREVIEW_8.md')
-        output.write(root / 'docs/preview-8-release-notes.md', 'PREVIEW_8_RELEASE_NOTES.md')
+        output.write(root / 'docs/preview-9-setup.md', 'START_HERE_PREVIEW_9.md')
+        output.write(root / 'docs/preview-9-release-notes.md', 'PREVIEW_9_RELEASE_NOTES.md')
         output.write(root / 'docs/validation/maintainer-review-2026-10-06.md', 'MAINTAINER_REVIEW_2026-10-06.md')
         output.write(root / 'docs/validation/fork-hardening-2026-10-06.md', 'FORK_HARDENING_2026-10-06.md')
         output.write(root / 'LICENSE', 'GAT_LICENSE')

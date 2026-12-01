@@ -66,6 +66,16 @@ class OverlayContractTest(unittest.TestCase):
         self.assertIn(b'run(" Analyse Neurons [MacroFork]",args);', data)
         self.assertNotIn(b'run(" Analyse Neurons",args);', data)
 
+    def test_folder_launcher_is_packaged_at_the_macrofork_menu_root(self):
+        output, info = overlay.generated_files()
+        name = 'scripts/GAT MacroFork/_Batch from Folder.ijm'
+        launcher = b'run("Batch from Folder [MacroFork]");\n'
+        self.assertEqual(launcher, output[name])
+        self.assertEqual(1, len(info['launchers']))
+        self.assertEqual(name, info['launchers'][0]['destination'])
+        self.assertEqual(overlay.digest(launcher), info['launchers'][0]['sha256'])
+        self.assertNotIn(name, {record['destination'] for record in info['files']})
+
     def test_folder_only_empty_callbacks_are_inside_zero_count_blocks(self):
         output, _ = overlay.generated_files()
         data = output['scripts/GAT MacroFork/_Analyse Neurons [MacroFork].ijm']

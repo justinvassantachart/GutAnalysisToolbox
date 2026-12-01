@@ -1,18 +1,18 @@
 # Gut Analysis Toolbox
 
-## Apple Silicon Preview 8 · MacroFork folder batch
+## Apple Silicon Preview 9 · MacroFork folder batch
 
-[Preview 8 download](https://github.com/justinvassantachart/GutAnalysisToolbox/releases/tag/apple-silicon-preview-8)
+[Preview 9 download](https://github.com/justinvassantachart/GutAnalysisToolbox/releases/tag/apple-silicon-preview-9)
 for native arm64 Fiji on macOS 14+.
-Start with the [installation and batch guide](docs/preview-8-setup.md) and
-[release notes](docs/preview-8-release-notes.md). Open **Plugins → GAT MacroFork
-→ Analyse Neurons → Batch from Folder [MacroFork]** to preview a neuron
-channel and process calibrated TIFF or Zeiss LSM files.
+Start with the [installation and batch guide](docs/preview-9-setup.md) and
+[release notes](docs/preview-9-release-notes.md). Open **GAT MacroFork → Batch
+from Folder** to preview a neuron channel and process calibrated TIFF or Zeiss
+LSM files.
 
-Researchers using the original macros should select **GAT MacroFork** commands
-ending in **[MacroFork]**. The original macro menus remain available. GATV2 is a
-separate Java workflow. MacroFork preserves legacy scientific processing and
-settings while replacing the incompatible inference/alignment boundary.
+Researchers using the original macros should select the **GAT MacroFork**
+menu. The original macro menus remain available. GATV2 is a separate Java
+workflow. MacroFork preserves legacy scientific processing and settings while
+replacing the incompatible inference/alignment boundary.
 
 Install the matched plugin and both complete native worker folders together.
 The package is an overlay and needs the original GAT models/dependencies.

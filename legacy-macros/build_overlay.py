@@ -47,6 +47,7 @@ EMPTY_INITIAL = b'if(roiManager("count")==0) exit("No cells detected. Reduce pro
 EMPTY_AFTER_FILTER = b'cell_count=roiManager("count");\n\nif(batch_mode==false)'
 STOP_EMPTY = b'call("' + FOLDER_WORKER + b'.stopWithoutDetections")=="true"'
 FIRST_RUN_MESSAGE = b'runMacro(first_time_msg);'
+FOLDER_BATCH_LAUNCHER = Path('legacy-macros/launchers/_Batch from Folder.ijm')
 
 
 def digest(data):
@@ -174,6 +175,11 @@ def generated_files(root=ROOT, settings=None):
                         'source_sha256': digest(original), 'destination_sha256': digest(transformed),
                         'settings_source': source if path.name == 'gat_settings.ijm' else None,
                         'substitutions': changes})
+    launcher_name = 'scripts/' + NAMESPACE + '/' + FOLDER_BATCH_LAUNCHER.name
+    if launcher_name in output:
+        raise ValueError('Folder batch launcher would overwrite a legacy macro')
+    launcher = (root / FOLDER_BATCH_LAUNCHER).read_bytes()
+    output[launcher_name] = launcher
     metadata = {
         'format_version': 1,
         'source_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip(),
@@ -184,6 +190,8 @@ def generated_files(root=ROOT, settings=None):
         'alignment_fail_stop_guards': sum(ALIGN_SITES.values()),
         'settings_option_path_sites': len(SETTINGS_SITES),
         'files': records,
+        'launchers': [{'source': FOLDER_BATCH_LAUNCHER.as_posix(),
+                       'destination': launcher_name, 'sha256': digest(launcher)}],
         'validation_status': 'Candidate only. Source preservation does not establish runtime equivalence.',
     }
     output['MACROFORK_BUILD_INFO.json'] = (json.dumps(metadata, indent=2) + '\n').encode()

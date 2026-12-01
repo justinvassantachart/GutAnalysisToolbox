@@ -1,15 +1,15 @@
-# GAT MacroFork: Apple Silicon preview 7 compatibility
+# GAT MacroFork on Apple Silicon
 
-Preview 7 provides the **GAT MacroFork** legacy-macro route, with commands ending
-in **[MacroFork]**. The original macro menus remain available. GATV2 is a
-separate Java workflow.
+The **GAT MacroFork** menu contains the legacy analysis commands and **Batch
+from Folder**. The original macro menus remain available. GATV2 is a separate
+Java workflow.
 
 ## Start with the ready-made package
 
-Use the matching preview-7 package and its bundled **START_HERE_PREVIEW_7.md**
+Use the matching preview-9 package and its bundled **START_HERE_PREVIEW_9.md**
 guide. No development tools are needed for normal installation. The source
-checkout also includes the [installation and settings guide](../docs/preview-7-setup.md)
-and [compatibility evidence and limits](../docs/preview-7-release-notes.md).
+checkout also includes the [installation and settings guide](../docs/preview-9-setup.md)
+and [release notes](../docs/preview-9-release-notes.md).
 Install the matched plugin, both complete native-worker folders, and the macro
 overlay together; preserve your existing settings as described below.
 
